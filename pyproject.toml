@@ -46,9 +46,11 @@ dependencies = [
   "markdown-it-py>=3.0.0",
   "reportlab>=4.0",
   "pypdf>=5.0",
-  # Cap <49: 49.x drops the universal2 macOS wheel (arm64-only), which breaks
-  # the Intel macOS (macos-x86_64) release build's `uv sync --frozen`.
-  "cryptography>=48.0.1,<49",
+  # 50.0.0 carries security fixes. Intel macOS stays capped at <49: 49.x drops
+  # the universal2 macOS wheel (arm64-only), which breaks the macos-x86_64
+  # release build's `uv sync --frozen`.
+  "cryptography>=50.0.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "cryptography>=48.0.1,<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "pyyaml>=6.0",
 ]
 
